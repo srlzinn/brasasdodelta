@@ -1,38 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
-
-    // --- 1. ATUALIZAR ANO NO FOOTER ---
-    const yearSpan = document.getElementById('current-year');
-    if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-    }
-
-    // --- 2. MENU MOBILE (HAMBÚRGUER) ---
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navLinks.classList.toggle('active');
-            
-            if (navLinks.classList.contains('active')) {
-                document.body.style.overflow = 'hidden';
-            } else {
-                document.body.style.overflow = 'auto';
-            }
-        });
-
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            });
-        });
-    }
-
-    // --- 3. ESTRUTURA DE DADOS DO CARDÁPIO ---
+    // =========================================
+    // 1. ESTRUTURA DE DADOS DO CARDÁPIO
+    // =========================================
     const menuData = {
+        // ... (dados mantidos exatamente como estão) ...
         entradas: [
             { name: "Bolinho de carne de sol (8 unid com molho rosé)", description: "", price: "R$ 27,00", image: null, alt: "" },
             { name: "Isca de frango (250g)", description: "", price: "R$ 27,00", image: null, alt: "" },
@@ -128,7 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
     };
 
-    // --- 4. FUNÇÕES DE RENDERIZAÇÃO ---
+    // =========================================
+    // 2. FUNÇÕES DE RENDERIZAÇÃO
+    // =========================================
     function renderList(containerId, data) {
         const container = document.getElementById(containerId);
         if (!container) return;
@@ -174,7 +147,9 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // --- 5. INICIALIZAÇÃO DO CARDÁPIO ---
+    // =========================================
+    // 3. INICIALIZAÇÃO DO CARDÁPIO
+    // =========================================
     renderList('list-entradas', menuData.entradas);
     renderList('list-porcoes', menuData.porcoes);
     renderRefeicoes();
@@ -185,35 +160,41 @@ document.addEventListener('DOMContentLoaded', () => {
     renderList('list-bebidas', menuData.bebidas);
     renderSucos();
 
-    // --- 6. NAVEGAÇÃO STICKY (Destaque da categoria ativa) ---
+    // =========================================
+    // 4. NAVEGAÇÃO STICKY (Destaque da categoria ativa)
+    // =========================================
     const sections = document.querySelectorAll('.menu-section, .menu-avisos');
     const navLinksMenu = document.querySelectorAll('.menu-nav a');
 
-    const observerOptions = {
-        root: null,
-        rootMargin: '-20% 0px -70% 0px',
-        threshold: 0
-    };
+    if (sections.length > 0 && navLinksMenu.length > 0) {
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        };
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                navLinksMenu.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinksMenu.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
         });
-    }, observerOptions);
+    }
 
-    sections.forEach(section => {
-        observer.observe(section);
-    });
-
-    // --- 7. SCROLL SUAVE PARA LINKS DO MENU STICKY ---
+    // =========================================
+    // 5. SCROLL SUAVE PARA LINKS DO MENU STICKY
+    // =========================================
     navLinksMenu.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
@@ -221,9 +202,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetElement = document.querySelector(targetId);
             
             if (targetElement) {
-                const headerOffset = 100;
+                // Calcula a altura real dos elementos fixos (navbar + menu sticky)
+                const navbar = document.querySelector('.navbar');
+                const menuNav = document.querySelector('.menu-nav');
+                const headerOffset = (navbar ? navbar.offsetHeight : 0) + (menuNav ? menuNav.offsetHeight : 0);
+                
                 const elementPosition = targetElement.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset - 20; // 20px de respiro
     
                 window.scrollTo({
                     top: offsetPosition,
@@ -231,27 +216,5 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         });
-    });
-
-    // --- 8. ANIMAÇÃO DE REVEAL (Scroll) ---
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
-    };
-
-    const revealOnScroll = new IntersectionObserver(function(entries, observer) {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) {
-                return;
-            } else {
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, revealOptions);
-
-    revealElements.forEach(el => {
-        revealOnScroll.observe(el);
     });
 });

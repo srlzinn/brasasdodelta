@@ -682,6 +682,14 @@ body.page-cardapio .navbar,
    ========================================= */
 .instagram {
     background-color: var(--creme);
+    overflow: hidden;
+}
+
+.instagram-description {
+    margin: 14px auto 8px;
+    max-width: 500px;
+    color: #756b60;
+    line-height: 1.7;
 }
 
 .instagram-handle a {
@@ -698,52 +706,57 @@ body.page-cardapio .navbar,
     color: var(--madeira-avermelhada);
 }
 
-.instagram-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 48px;
-}
-
-.insta-item {
-    position: relative;
-    aspect-ratio: 1/1;
-    overflow: hidden;
-    border-radius: 4px;
-}
-
-.insta-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.8s ease;
-}
-
-.insta-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(33, 29, 25, 0.7);
+.instagram-feed {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: var(--transition);
-    color: var(--creme);
+    gap: 24px;
+    width: 100%;
+    margin-top: 42px;
+    padding: 8px 2px 22px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ambar) var(--areia);
 }
 
-.insta-item:hover .insta-overlay {
-    opacity: 1;
+.instagram-feed::-webkit-scrollbar {
+    height: 6px;
 }
 
-.insta-item:hover img {
-    transform: scale(1.05);
+.instagram-feed::-webkit-scrollbar-track {
+    background: var(--areia);
+    border-radius: 10px;
+}
+
+.instagram-feed::-webkit-scrollbar-thumb {
+    background: var(--ambar);
+    border-radius: 10px;
+}
+
+.instagram-post {
+    flex: 0 0 326px;
+    width: 326px;
+    min-width: 326px;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(33, 29, 25, 0.07);
+}
+
+.instagram-post .instagram-media {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 10px !important;
 }
 
 .instagram-cta {
     text-align: center;
+    margin-top: 28px;
 }
 
 .instagram-cta .btn-secondary {
@@ -956,9 +969,9 @@ body.page-cardapio {
 /* Navegação Sticky de Categorias */
 .menu-nav {
     position: sticky;
-    top: 0;
+    top: 74px; /* Altura da navbar fixa no estado scrolled */
     background-color: var(--creme);
-    z-index: 900;
+    z-index: 900; /* Abaixo da navbar (1000), acima do conteúdo */
     box-shadow: var(--shadow-sm);
     padding: 16px 0;
     overflow-x: auto;
@@ -966,6 +979,12 @@ body.page-cardapio {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     transition: box-shadow 0.3s ease;
+}
+/* Ajuste para mobile (navbar tem altura menor) */
+@media (max-width: 768px) {
+    .menu-nav {
+        top: 64px; /* Altura da navbar mobile */
+    }
 }
 
 .menu-nav.scrolled {
@@ -1006,7 +1025,7 @@ body.page-cardapio {
 .menu-section {
     padding: 64px 0;
     border-bottom: 1px solid var(--areia-muted);
-    scroll-margin-top: 100px;
+    /* Removido scroll-margin-top para evitar conflito com o cálculo dinâmico do JS */
 }
 
 .menu-section:last-child {
@@ -1389,15 +1408,15 @@ body.page-cardapio {
         height: 300px;
     }
 
-    .instagram-grid {
-        display: flex;
-        grid-template-columns: none;
-        margin-bottom: 32px;
+    .instagram-feed {
+        gap: 16px;
+        margin-top: 28px;
     }
 
-    .insta-item {
-        flex: 0 0 70%;
-        aspect-ratio: 1/1;
+    .instagram-post {
+        flex-basis: min(326px, 88vw);
+        width: min(326px, 88vw);
+        min-width: min(326px, 88vw);
     }
 
     .instagram-cta {
@@ -1478,3 +1497,14 @@ body.page-cardapio {
         padding: 32px 16px;
     }
 }
+
+/* ========================================
+   INSTAGRAM — GALERIA HORIZONTAL (CONSOLIDADO)
+======================================== */
+
+/* A classe .instagram já foi tratada na seção 11 */
+/* A classe .instagram-handle já foi tratada na seção 11 */
+/* A classe .instagram-cta já foi tratada na seção 11 */
+/* A classe .instagram-description já foi tratada na seção 11 */
+
+/* A classe .instagram-feed e .instagram-post foram movidas para a seção 11 */

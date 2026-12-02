@@ -9,7 +9,7 @@
     <!-- Open Graph -->
     <meta property="og:title" content="Cardápio Digital | Brasas do Delta">
     <meta property="og:description" content="Confira o cardápio completo do Brasas do Delta.">
-    <meta property="og:image" content="assets/og-image.jpg">
+    <meta property="og:image" content="../fotos/og-image.jpg">
     <meta property="og:type" content="website">
     
     <!-- Fontes -->
@@ -17,23 +17,28 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
+    <!-- CSS Principal (caminho relativo correto) -->
     <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-cardapio">
 
+    <!-- Skip link para acessibilidade -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
     <!-- NAVBAR -->
     <nav class="navbar scrolled" id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">
-                <img src="assets/logo-brasas.png" alt="Logo Brasas do Delta" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <a href="../index.html" class="logo" aria-label="Voltar para a página inicial">
+                <img src="../fotos/logo-brasas.png" alt="Logo Brasas do Delta" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="logo-text" style="display:none;">Brásas <i>do Delta</i></span>
             </a>
-            <button class="menu-toggle" aria-label="Abrir menu">
+            <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links">
                 <li><a href="../index.html">Início</a></li>
-                <li><a href="index.html#contato">Contato</a></li>
+                <li><a href="../index.html#contato">Contato</a></li>
+                <li><a href="cardapio.html" class="btn-nav active">Cardápio</a></li>
             </ul>
         </div>
     </nav>
@@ -63,47 +68,39 @@
     </nav>
 
     <!-- CONTEÚDO DO CARDÁPIO -->
-    <main class="container">
+    <main class="container" id="main-content">
 
-        <!-- AVISOS IMPORTANTES -->
-        <section class="menu-avisos reveal" id="avisos">
-            <h3>Avisos Importantes</h3>
-            <ul>
-                <li>Não aceitamos som de carro.</li>
-                <li>Não nos responsabilizamos por objetos pessoais.</li>
-                <li>A famosa gorjeta dos 10%: A lei federal 12.419/17 permite a cobrança de 10% de gratificação para os garçons nas despesas realizadas em bares, restaurantes e similares.</li>
-            </ul>
-        </section>
+
 
         <!-- ENTRADAS -->
-        <section class="menu-section reveal" id="entradas">
+        <section class="menu-section reveal" id="entradas" aria-labelledby="title-entradas">
             <div class="menu-section-header">
-                <h2>Entradas</h2>
+                <h2 id="title-entradas">Entradas</h2>
             </div>
             <div class="menu-list" id="list-entradas"></div>
         </section>
 
         <!-- PORÇÕES -->
-        <section class="menu-section reveal" id="porcoes">
+        <section class="menu-section reveal" id="porcoes" aria-labelledby="title-porcoes">
             <div class="menu-section-header">
-                <h2>Porções</h2>
+                <h2 id="title-porcoes">Porções</h2>
             </div>
             <div class="menu-list" id="list-porcoes"></div>
         </section>
 
         <!-- REFEIÇÕES -->
-        <section class="menu-section reveal" id="refeicoes">
+        <section class="menu-section reveal" id="refeicoes" aria-labelledby="title-refeicoes">
             <div class="menu-section-header">
-                <h2>Refeições</h2>
+                <h2 id="title-refeicoes">Refeições</h2>
                 <p>Acompanha: Maria Isabel, Macaxeira Cozida, Vinagrete e Farofa. <br><em>*Acompanhamentos variam conforme o prato.</em></p>
             </div>
             <div class="menu-table-wrapper">
-                <table class="menu-table">
+                <table class="menu-table" aria-describedby="title-refeicoes">
                     <thead>
                         <tr>
-                            <th>Prato</th>
-                            <th>500g</th>
-                            <th>750g</th>
+                            <th scope="col">Prato</th>
+                            <th scope="col">500g</th>
+                            <th scope="col">750g</th>
                         </tr>
                     </thead>
                     <tbody id="table-refeicoes"></tbody>
@@ -112,27 +109,27 @@
         </section>
 
         <!-- EXECUTIVOS -->
-        <section class="menu-section reveal" id="executivos">
+        <section class="menu-section reveal" id="executivos" aria-labelledby="title-executivos">
             <div class="menu-section-header">
-                <h2>Executivos</h2>
+                <h2 id="title-executivos">Executivos</h2>
                 <p>Inclui acompanhamentos: 200g carne e podem ser mistas (Mª Isabel, Baião de Dois ou Arroz Branco, Feijão Tropeiro e Farofa).</p>
             </div>
             <div class="menu-list" id="list-executivos"></div>
         </section>
 
         <!-- ESPETOS GOURMET -->
-        <section class="menu-section reveal" id="espetos">
+        <section class="menu-section reveal" id="espetos" aria-labelledby="title-espetos">
             <div class="menu-section-header">
-                <h2>Espetos Gourmet</h2>
+                <h2 id="title-espetos">Espetos Gourmet</h2>
                 <p>150g. Acompanhamento: Farofa.</p>
             </div>
             <div class="menu-list" id="list-espetos"></div>
         </section>
 
         <!-- HAMBÚRGUERES -->
-        <section class="menu-section reveal" id="hamburgueres">
+        <section class="menu-section reveal" id="hamburgueres" aria-labelledby="title-hamburgueres">
             <div class="menu-section-header">
-                <h2>Hambúrgueres</h2>
+                <h2 id="title-hamburgueres">Hambúrgueres</h2>
             </div>
             <div class="menu-list" id="list-hamburgueres"></div>
             
@@ -144,32 +141,41 @@
         </section>
 
         <!-- BEBIDAS -->
-        <section class="menu-section reveal" id="bebidas">
+        <section class="menu-section reveal" id="bebidas" aria-labelledby="title-bebidas">
             <div class="menu-section-header">
-                <h2>Bebidas</h2>
+                <h2 id="title-bebidas">Bebidas</h2>
             </div>
             <div class="menu-list" id="list-bebidas"></div>
         </section>
 
         <!-- SUCOS -->
-        <section class="menu-section reveal" id="sucos">
+        <section class="menu-section reveal" id="sucos" aria-labelledby="title-sucos">
             <div class="menu-section-header">
-                <h2>Sucos</h2>
+                <h2 id="title-sucos">Sucos</h2>
                 <p>300ml.</p>
             </div>
             <div class="menu-table-wrapper">
-                <table class="menu-table">
+                <table class="menu-table" aria-describedby="title-sucos">
                     <thead>
                         <tr>
-                            <th>Sabor</th>
-                            <th>Sem Leite</th>
-                            <th>Com Leite</th>
+                            <th scope="col">Sabor</th>
+                            <th scope="col">Sem Leite</th>
+                            <th scope="col">Com Leite</th>
                         </tr>
                     </thead>
                     <tbody id="table-sucos"></tbody>
                 </table>
             </div>
         </section>
+                    <!-- AVISOS IMPORTANTES -->
+                    <section class="menu-avisos reveal" id="avisos">
+                        <h2 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--madeira-avermelhada); margin-bottom: 16px; text-align: center;">Avisos Importantes</h2>
+                        <ul>
+                            <li>Não aceitamos som de carro.</li>
+                            <li>Não nos responsabilizamos por objetos pessoais.</li>
+                            <li>A famosa gorjeta dos 10%: A lei federal 12.419/17 permite a cobrança de 10% de gratificação para os garçons nas despesas realizadas em bares, restaurantes e similares.</li>
+                        </ul>
+                    </section>
 
     </main>
 
@@ -184,9 +190,9 @@
                 <div class="footer-links">
                     <h4>Navegação</h4>
                     <ul>
-                        <li><a href="index.html">Início</a></li>
-                        <li><a href="index.html#essencia">Nossa Essência</a></li>
-                        <li><a href="index.html#gastronomia">Gastronomia</a></li>
+                        <li><a href="../index.html">Início</a></li>
+                        <li><a href="../index.html#essencia">Nossa Essência</a></li>
+                        <li><a href="../index.html#gastronomia">Gastronomia</a></li>
                         <li><a href="cardapio.html">Cardápio</a></li>
                     </ul>
                 </div>
@@ -203,12 +209,14 @@
         </div>
     </footer>
 
+
     <!-- Botão Flutuante WhatsApp (Mobile) -->
     <a href="https://wa.me/5586995019149" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
         <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M16 2a14 14 0 0 0-12.2 21l-1.8 6.6 6.8-1.8A14 14 0 1 0 16 2zm7.4 19.2c-.3.9-1.7 1.7-2.4 1.7-.6.1-1.4.1-2.2-.1-.5-.1-1.2-.3-2.1-.7-3.6-1.5-6-5.2-6.2-5.4-.2-.3-1.5-2-1.5-3.8s1-2.7 1.3-3c.3-.4.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.4 1.1 2.6.1.2.2.4 0 .7-.2.3-.3.4-.5.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.6 1.6 3 1.8.4.2.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.4-.3.7-.2.3.1 1.9.9 2.2 1.1.3.2.5.3.6.4.1.2.1 1-.2 1.9z"/></svg>
     </a>
 
-    <script src="script.js"></script>
+    <!-- Scripts (caminhos relativos corretos) -->
+    <script src="../script.js"></script>
     <script src="cardapio.js"></script>
 </body>
 </html>
