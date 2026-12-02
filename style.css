@@ -1,13 +1,12 @@
 /* =========================================
    BRASAS DO DELTA — STYLE.CSS
-   Versão Consolidada (Home + Cardápio)
+   Versão Consolidada (Home + Cardápio Premium)
    ========================================= */
 
 /* =========================================
    01. VARIÁVEIS E RESET
    ========================================= */
    :root {
-    /* Paleta Principal */
     --carvao: #211D19;
     --ambar: #C87932;
     --madeira-avermelhada: #8D482B;
@@ -15,7 +14,6 @@
     --creme: #F7F1E7;
     --verde-natural: #596348;
 
-    /* Variações de UI */
     --carvao-light: #2E2924;
     --carvao-dark: #151210;
     --ambar-hover: #B06A2A;
@@ -24,21 +22,22 @@
     --areia-light: #F2E6D2;
     --areia-dark: #D4C2A3;
     
-    /* Transparências */
     --creme-muted: rgba(247, 241, 231, 0.7);
     --creme-subtle: rgba(247, 241, 231, 0.4);
     --carvao-muted: rgba(33, 29, 25, 0.7);
     --carvao-subtle: rgba(33, 29, 25, 0.4);
     --areia-muted: rgba(233, 217, 189, 0.5);
     
-    /* Tipografia */
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
     
-    /* Animações */
     --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     --transition-fast: all 0.2s ease;
     --transition-slow: all 0.8s ease;
+
+    --shadow-sm: 0 2px 8px rgba(33, 29, 25, 0.08);
+    --shadow-md: 0 8px 24px rgba(33, 29, 25, 0.12);
+    --shadow-lg: 0 20px 40px rgba(33, 29, 25, 0.15);
 }
 
 * {
@@ -51,7 +50,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
-    scroll-padding-top: 100px; /* Compensa a navbar fixa */
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -132,15 +131,6 @@ button {
     text-align: center;
 }
 
-.text-center {
-    text-align: center;
-}
-
-.text-muted {
-    color: var(--carvao);
-    opacity: 0.7;
-}
-
 /* Ajuste de títulos em fundos escuros */
 .ambiente .section-title,
 .hero .section-title,
@@ -201,7 +191,6 @@ button {
     transform: translateY(-2px);
 }
 
-/* Botão secundário em fundo claro */
 .section:not(.ambiente):not(.hero):not(.cardapio):not(.menu-hero) .btn-secondary {
     color: var(--carvao);
     border-color: var(--carvao);
@@ -249,7 +238,7 @@ button {
 }
 
 /* =========================================
-   05. NAVBAR (INTELIGENTE)
+   05. NAVBAR
    ========================================= */
 .navbar {
     position: fixed;
@@ -262,14 +251,12 @@ button {
     background-color: transparent;
 }
 
-/* Na página inicial, a navbar fica transparente sobre o Hero */
-/* Na página do cardápio, ela já começa escura (classe page-cardapio no body) */
 body.page-cardapio .navbar,
 .navbar.scrolled {
     background-color: rgba(33, 29, 25, 0.95);
     backdrop-filter: blur(10px);
     padding: 12px 0;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    box-shadow: var(--shadow-md);
 }
 
 .nav-container {
@@ -326,11 +313,13 @@ body.page-cardapio .navbar,
     transition: var(--transition);
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
     width: 100%;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--ambar);
 }
 
@@ -341,7 +330,8 @@ body.page-cardapio .navbar,
     color: var(--ambar) !important;
 }
 
-.btn-nav:hover {
+.btn-nav:hover,
+.btn-nav.active {
     background-color: var(--ambar);
     color: var(--carvao) !important;
 }
@@ -493,7 +483,7 @@ body.page-cardapio .navbar,
     object-fit: cover;
     border-radius: 4px;
     aspect-ratio: 4/5;
-    box-shadow: 0 20px 40px rgba(33, 29, 25, 0.15);
+    box-shadow: var(--shadow-lg);
 }
 
 /* =========================================
@@ -519,7 +509,7 @@ body.page-cardapio .navbar,
 
 .card-editorial:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(33, 29, 25, 0.08);
+    box-shadow: var(--shadow-md);
     border-color: var(--ambar);
 }
 
@@ -824,7 +814,7 @@ body.page-cardapio .navbar,
     border-radius: 4px;
     overflow: hidden;
     background-color: var(--areia-muted);
-    box-shadow: 0 10px 30px rgba(33, 29, 25, 0.1);
+    box-shadow: var(--shadow-md);
 }
 
 /* =========================================
@@ -921,10 +911,10 @@ body.page-cardapio .navbar,
 }
 
 /* =========================================
-   15. PÁGINA DO CARDÁPIO (cardapio.html)
+   15. PÁGINA DO CARDÁPIO (PREMIUM)
    ========================================= */
 body.page-cardapio {
-    padding-top: 0; /* A navbar é fixa, então o conteúdo começa no topo */
+    padding-top: 0;
 }
 
 /* Hero do Cardápio */
@@ -933,6 +923,19 @@ body.page-cardapio {
     padding: 160px 0 80px;
     text-align: center;
     color: var(--creme);
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 0%, rgba(200, 121, 50, 0.15) 0%, transparent 70%);
+    pointer-events: none;
 }
 
 .menu-hero h1 {
@@ -940,12 +943,14 @@ body.page-cardapio {
     font-size: clamp(2.5rem, 5vw, 4rem);
     margin-bottom: 16px;
     color: var(--creme);
+    position: relative;
 }
 
 .menu-hero p {
     color: var(--creme-muted);
     max-width: 600px;
     margin: 0 auto;
+    position: relative;
 }
 
 /* Navegação Sticky de Categorias */
@@ -954,12 +959,17 @@ body.page-cardapio {
     top: 0;
     background-color: var(--creme);
     z-index: 900;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
     padding: 16px 0;
     overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    transition: box-shadow 0.3s ease;
+}
+
+.menu-nav.scrolled {
+    box-shadow: var(--shadow-md);
 }
 
 .menu-nav::-webkit-scrollbar {
@@ -983,6 +993,7 @@ body.page-cardapio {
     transition: var(--transition);
     padding-bottom: 4px;
     border-bottom: 2px solid transparent;
+    position: relative;
 }
 
 .menu-nav a:hover,
@@ -995,6 +1006,7 @@ body.page-cardapio {
 .menu-section {
     padding: 64px 0;
     border-bottom: 1px solid var(--areia-muted);
+    scroll-margin-top: 100px;
 }
 
 .menu-section:last-child {
@@ -1009,12 +1021,24 @@ body.page-cardapio {
     font-family: var(--font-heading);
     font-size: 2rem;
     color: var(--carvao);
+    position: relative;
+    display: inline-block;
+}
+
+.menu-section-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--ambar);
 }
 
 .menu-section-header p {
     color: var(--carvao);
     opacity: 0.7;
-    margin-top: 8px;
+    margin-top: 16px;
     font-size: 0.95rem;
 }
 
@@ -1030,6 +1054,14 @@ body.page-cardapio {
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
+    padding: 8px 0;
+    transition: var(--transition-fast);
+}
+
+.menu-item:hover {
+    background-color: var(--areia-light);
+    padding-left: 8px;
+    border-radius: 4px;
 }
 
 .menu-item-info {
@@ -1070,6 +1102,8 @@ body.page-cardapio {
 .menu-table-wrapper {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    border: 1px solid var(--areia);
 }
 
 .menu-table {
@@ -1082,9 +1116,9 @@ body.page-cardapio {
     text-align: left;
     font-family: var(--font-heading);
     font-size: 1rem;
-    color: var(--madeira-avermelhada);
-    padding: 12px 8px;
-    border-bottom: 2px solid var(--areia);
+    color: var(--creme);
+    background-color: var(--carvao);
+    padding: 16px 12px;
 }
 
 .menu-table th:not(:first-child) {
@@ -1092,10 +1126,15 @@ body.page-cardapio {
 }
 
 .menu-table td {
-    padding: 16px 8px;
+    padding: 16px 12px;
     border-bottom: 1px solid var(--areia-muted);
     font-size: 0.95rem;
     color: var(--carvao);
+    transition: var(--transition-fast);
+}
+
+.menu-table tr:hover td {
+    background-color: var(--areia-light);
 }
 
 .menu-table td:not(:first-child) {
@@ -1115,6 +1154,7 @@ body.page-cardapio {
     padding: 48px 0;
     border-radius: 8px;
     margin-bottom: 64px;
+    border-left: 4px solid var(--ambar);
 }
 
 .menu-avisos .container {
@@ -1142,6 +1182,7 @@ body.page-cardapio {
     display: flex;
     gap: 12px;
     align-items: flex-start;
+    line-height: 1.5;
 }
 
 .menu-avisos li::before {
@@ -1150,6 +1191,7 @@ body.page-cardapio {
     font-weight: bold;
     font-size: 1.2rem;
     line-height: 1;
+    flex-shrink: 0;
 }
 
 /* =========================================
@@ -1238,7 +1280,8 @@ body.page-cardapio {
         display: none;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
         color: var(--ambar);
     }
 
@@ -1396,12 +1439,16 @@ body.page-cardapio {
         padding: 48px 0;
     }
 
+    .menu-section-header h2 {
+        font-size: 1.5rem;
+    }
+
     .menu-table {
         min-width: 100%;
     }
 
     .menu-table th, .menu-table td {
-        padding: 12px 4px;
+        padding: 12px 8px;
         font-size: 0.85rem;
     }
 
@@ -1411,5 +1458,23 @@ body.page-cardapio {
 
     .menu-item-price {
         font-size: 1rem;
+    }
+
+    .menu-nav {
+        padding: 12px 0;
+    }
+
+    .menu-nav ul {
+        gap: 16px;
+        padding: 0 20px;
+    }
+
+    .menu-nav a {
+        font-size: 0.75rem;
+    }
+
+    .menu-avisos {
+        margin-bottom: 48px;
+        padding: 32px 16px;
     }
 }
