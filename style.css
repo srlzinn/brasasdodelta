@@ -1,8 +1,13 @@
 /* =========================================
-   VARIÁVEIS E RESET (NOVA PALETA)
+   BRASAS DO DELTA — STYLE.CSS
+   Versão Consolidada (Home + Cardápio)
+   ========================================= */
+
+/* =========================================
+   01. VARIÁVEIS E RESET
    ========================================= */
    :root {
-    /* Nova Paleta Brasas do Delta */
+    /* Paleta Principal */
     --carvao: #211D19;
     --ambar: #C87932;
     --madeira-avermelhada: #8D482B;
@@ -10,18 +15,30 @@
     --creme: #F7F1E7;
     --verde-natural: #596348;
 
-    /* Variações auxiliares para UI */
+    /* Variações de UI */
     --carvao-light: #2E2924;
+    --carvao-dark: #151210;
     --ambar-hover: #B06A2A;
+    --ambar-light: #E09A5A;
     --madeira-hover: #7A3D24;
+    --areia-light: #F2E6D2;
+    --areia-dark: #D4C2A3;
+    
+    /* Transparências */
     --creme-muted: rgba(247, 241, 231, 0.7);
+    --creme-subtle: rgba(247, 241, 231, 0.4);
     --carvao-muted: rgba(33, 29, 25, 0.7);
+    --carvao-subtle: rgba(33, 29, 25, 0.4);
     --areia-muted: rgba(233, 217, 189, 0.5);
     
+    /* Tipografia */
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
     
+    /* Animações */
     --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-fast: all 0.2s ease;
+    --transition-slow: all 0.8s ease;
 }
 
 * {
@@ -34,6 +51,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    scroll-padding-top: 100px; /* Compensa a navbar fixa */
 }
 
 body {
@@ -43,22 +61,33 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 img {
     max-width: 100%;
     display: block;
+    height: auto;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+    transition: var(--transition-fast);
 }
 
 ul {
     list-style: none;
 }
 
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =========================================
+   02. UTILITÁRIOS
+   ========================================= */
 .container {
     width: 100%;
     max-width: 1200px;
@@ -66,11 +95,9 @@ ul {
     padding: 0 24px;
 }
 
-/* =========================================
-   TIPOGRAFIA E UTILITÁRIOS
-   ========================================= */
 .section {
     padding: 120px 0;
+    position: relative;
 }
 
 .section-tag {
@@ -97,19 +124,6 @@ ul {
     color: var(--madeira-avermelhada);
 }
 
-/* Ajuste de título em fundos escuros */
-.ambiente .section-title,
-.hero .section-title,
-.cardapio .section-title {
-    color: var(--creme);
-}
-
-.ambiente .section-title em,
-.hero .section-title em,
-.cardapio .section-title em {
-    color: var(--areia);
-}
-
 .section-header {
     margin-bottom: 64px;
 }
@@ -118,8 +132,37 @@ ul {
     text-align: center;
 }
 
+.text-center {
+    text-align: center;
+}
+
+.text-muted {
+    color: var(--carvao);
+    opacity: 0.7;
+}
+
+/* Ajuste de títulos em fundos escuros */
+.ambiente .section-title,
+.hero .section-title,
+.cardapio .section-title,
+.menu-hero .section-title {
+    color: var(--creme);
+}
+
+.ambiente .section-title em,
+.hero .section-title em,
+.cardapio .section-title em,
+.menu-hero .section-title em {
+    color: var(--areia);
+}
+
+/* =========================================
+   03. BOTÕES
+   ========================================= */
 .btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 16px 32px;
     font-size: 0.9rem;
     font-weight: 600;
@@ -129,10 +172,8 @@ ul {
     cursor: pointer;
     text-align: center;
     min-height: 48px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     border: 1px solid transparent;
+    gap: 8px;
 }
 
 .btn-primary {
@@ -145,6 +186,7 @@ ul {
     background-color: var(--ambar-hover);
     border-color: var(--ambar-hover);
     transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(200, 121, 50, 0.3);
 }
 
 .btn-secondary {
@@ -160,12 +202,12 @@ ul {
 }
 
 /* Botão secundário em fundo claro */
-.section:not(.ambiente):not(.hero):not(.cardapio) .btn-secondary {
+.section:not(.ambiente):not(.hero):not(.cardapio):not(.menu-hero) .btn-secondary {
     color: var(--carvao);
     border-color: var(--carvao);
 }
 
-.section:not(.ambiente):not(.hero):not(.cardapio) .btn-secondary:hover {
+.section:not(.ambiente):not(.hero):not(.cardapio):not(.menu-hero) .btn-secondary:hover {
     background-color: var(--carvao);
     color: var(--creme);
 }
@@ -176,7 +218,13 @@ ul {
     pointer-events: none;
 }
 
-/* Animações de Entrada (JS) */
+.btn-block-mobile {
+    width: 100%;
+}
+
+/* =========================================
+   04. ANIMAÇÕES
+   ========================================= */
 .reveal {
     opacity: 0;
     transform: translateY(30px);
@@ -188,8 +236,20 @@ ul {
     transform: translateY(0);
 }
 
+@keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 /* =========================================
-   NAVBAR
+   05. NAVBAR (INTELIGENTE)
    ========================================= */
 .navbar {
     position: fixed;
@@ -202,6 +262,9 @@ ul {
     background-color: transparent;
 }
 
+/* Na página inicial, a navbar fica transparente sobre o Hero */
+/* Na página do cardápio, ela já começa escura (classe page-cardapio no body) */
+body.page-cardapio .navbar,
 .navbar.scrolled {
     background-color: rgba(33, 29, 25, 0.95);
     backdrop-filter: blur(10px);
@@ -231,10 +294,6 @@ ul {
     letter-spacing: 0.05em;
 }
 
-.navbar.scrolled .logo-text {
-    color: var(--creme);
-}
-
 .logo-text i {
     font-weight: 400;
     font-size: 0.8em;
@@ -254,10 +313,6 @@ ul {
     transition: var(--transition);
     position: relative;
     padding: 8px 0;
-}
-
-.navbar.scrolled .nav-links a {
-    color: var(--creme);
 }
 
 .nav-links a::after {
@@ -291,16 +346,6 @@ ul {
     color: var(--carvao) !important;
 }
 
-.navbar.scrolled .btn-nav {
-    border-color: var(--ambar);
-    color: var(--ambar) !important;
-}
-
-.navbar.scrolled .btn-nav:hover {
-    background-color: var(--ambar);
-    color: var(--carvao) !important;
-}
-
 .menu-toggle {
     display: none;
     background: none;
@@ -319,12 +364,8 @@ ul {
     transition: var(--transition);
 }
 
-.navbar.scrolled .menu-toggle span {
-    background-color: var(--creme);
-}
-
 /* =========================================
-   HERO SECTION (CORRIGIDO)
+   06. HERO SECTION (HOME)
    ========================================= */
 .hero {
     position: relative;
@@ -336,7 +377,6 @@ ul {
     justify-content: center;
     text-align: center;
     overflow: hidden;
-    /* Removido o background-color sólido para permitir a imagem */
 }
 
 .hero-bg {
@@ -345,7 +385,7 @@ ul {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 0; /* Alterado para garantir que fique atrás do conteúdo, mas não desapareça */
+    z-index: 0;
 }
 
 .hero-img {
@@ -362,12 +402,12 @@ ul {
     width: 100%;
     height: 100%;
     background: linear-gradient(to bottom, rgba(33, 29, 25, 0.6) 0%, rgba(33, 29, 25, 0.9) 100%);
-    z-index: 1; /* Overlay acima da imagem */
+    z-index: 1;
 }
 
 .hero-content {
     position: relative;
-    z-index: 2; /* Conteúdo acima do overlay */
+    z-index: 2;
     max-width: 800px;
     padding: 0 24px;
     color: var(--creme);
@@ -426,15 +466,8 @@ ul {
     animation: scrollLine 2s infinite;
 }
 
-@keyframes scrollLine {
-    0% { transform: scaleY(0); transform-origin: top; }
-    50% { transform: scaleY(1); transform-origin: top; }
-    51% { transform: scaleY(1); transform-origin: bottom; }
-    100% { transform: scaleY(0); transform-origin: bottom; }
-}
-
 /* =========================================
-   SEÇÃO ESSÊNCIA (Fundo Areia)
+   07. SEÇÃO ESSÊNCIA (HOME)
    ========================================= */
 .essencia {
     background-color: var(--areia);
@@ -464,7 +497,7 @@ ul {
 }
 
 /* =========================================
-   SEÇÃO GASTRONOMIA (Fundo Creme)
+   08. SEÇÃO GASTRONOMIA (HOME)
    ========================================= */
 .gastronomia {
     background-color: var(--creme);
@@ -521,7 +554,7 @@ ul {
 }
 
 /* =========================================
-   SEÇÃO CARDÁPIO DIGITAL (Fundo Carvão)
+   09. SEÇÃO CARDÁPIO DIGITAL (HOME)
    ========================================= */
 .cardapio {
     background-color: var(--carvao);
@@ -616,22 +649,10 @@ ul {
 }
 
 /* =========================================
-   SEÇÃO AMBIENTE (Fundo Verde Natural)
+   10. SEÇÃO AMBIENTE (HOME)
    ========================================= */
 .ambiente {
     background-color: var(--verde-natural);
-}
-
-.ambiente .section-title {
-    color: var(--creme);
-}
-
-.ambiente .section-title em {
-    color: var(--areia);
-}
-
-.ambiente .section-tag {
-    color: var(--areia);
 }
 
 .gallery-grid {
@@ -667,7 +688,7 @@ ul {
 }
 
 /* =========================================
-   SEÇÃO INSTAGRAM (Fundo Creme)
+   11. SEÇÃO INSTAGRAM (HOME)
    ========================================= */
 .instagram {
     background-color: var(--creme);
@@ -746,7 +767,7 @@ ul {
 }
 
 /* =========================================
-   SEÇÃO CONTATO (Fundo Areia)
+   12. SEÇÃO CONTATO (HOME)
    ========================================= */
 .contato {
     background-color: var(--areia);
@@ -807,7 +828,7 @@ ul {
 }
 
 /* =========================================
-   FOOTER
+   13. FOOTER
    ========================================= */
 .footer {
     background-color: var(--carvao);
@@ -876,7 +897,7 @@ ul {
 }
 
 /* =========================================
-   WHATSAPP FLUTUANTE (MOBILE)
+   14. WHATSAPP FLUTUANTE
    ========================================= */
 .whatsapp-float {
     position: fixed;
@@ -900,7 +921,239 @@ ul {
 }
 
 /* =========================================
-   RESPONSIVIDADE (TABLET E DESKTOP)
+   15. PÁGINA DO CARDÁPIO (cardapio.html)
+   ========================================= */
+body.page-cardapio {
+    padding-top: 0; /* A navbar é fixa, então o conteúdo começa no topo */
+}
+
+/* Hero do Cardápio */
+.menu-hero {
+    background-color: var(--carvao);
+    padding: 160px 0 80px;
+    text-align: center;
+    color: var(--creme);
+}
+
+.menu-hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 16px;
+    color: var(--creme);
+}
+
+.menu-hero p {
+    color: var(--creme-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Navegação Sticky de Categorias */
+.menu-nav {
+    position: sticky;
+    top: 0;
+    background-color: var(--creme);
+    z-index: 900;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    padding: 16px 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.menu-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.menu-nav ul {
+    display: flex;
+    gap: 24px;
+    padding: 0 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.menu-nav a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--carvao);
+    transition: var(--transition);
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+.menu-nav a:hover,
+.menu-nav a.active {
+    color: var(--ambar);
+    border-bottom-color: var(--ambar);
+}
+
+/* Seções do Cardápio */
+.menu-section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--areia-muted);
+}
+
+.menu-section:last-child {
+    border-bottom: none;
+}
+
+.menu-section-header {
+    margin-bottom: 32px;
+}
+
+.menu-section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--carvao);
+}
+
+.menu-section-header p {
+    color: var(--carvao);
+    opacity: 0.7;
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+/* Lista de Produtos Simples */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.menu-item-info {
+    flex: 1;
+}
+
+.menu-item-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--carvao);
+}
+
+.menu-item-desc {
+    font-size: 0.85rem;
+    color: var(--carvao);
+    opacity: 0.65;
+    margin-top: 2px;
+    display: block;
+}
+
+.menu-item-price {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--madeira-avermelhada);
+    white-space: nowrap;
+}
+
+.menu-item-dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--carvao);
+    opacity: 0.2;
+    margin: 0 8px;
+    height: 1em;
+}
+
+/* Tabelas (Refeições e Sucos) */
+.menu-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+.menu-table th {
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--madeira-avermelhada);
+    padding: 12px 8px;
+    border-bottom: 2px solid var(--areia);
+}
+
+.menu-table th:not(:first-child) {
+    text-align: right;
+}
+
+.menu-table td {
+    padding: 16px 8px;
+    border-bottom: 1px solid var(--areia-muted);
+    font-size: 0.95rem;
+    color: var(--carvao);
+}
+
+.menu-table td:not(:first-child) {
+    text-align: right;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--madeira-avermelhada);
+}
+
+.menu-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Seção de Avisos */
+.menu-avisos {
+    background-color: var(--areia);
+    padding: 48px 0;
+    border-radius: 8px;
+    margin-bottom: 64px;
+}
+
+.menu-avisos .container {
+    max-width: 800px;
+}
+
+.menu-avisos h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--madeira-avermelhada);
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.menu-avisos ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-avisos li {
+    font-size: 0.95rem;
+    color: var(--carvao);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.menu-avisos li::before {
+    content: '•';
+    color: var(--ambar);
+    font-weight: bold;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* =========================================
+   16. RESPONSIVIDADE (TABLET)
    ========================================= */
 @media (max-width: 992px) {
     .grid-2-col, .cardapio-container {
@@ -915,13 +1168,21 @@ ul {
     .footer-grid {
         grid-template-columns: 1fr 1fr;
     }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 200px;
+    }
+
+    .gallery-item-large, .gallery-item-wide {
+        grid-column: span 2;
+    }
 }
 
 /* =========================================
-   RESPONSIVIDADE (MOBILE FIRST - ATÉ 768px)
+   17. RESPONSIVIDADE (MOBILE)
    ========================================= */
 @media (max-width: 768px) {
-    
     .section {
         padding: 64px 0; 
     }
@@ -1048,7 +1309,7 @@ ul {
         height: 520px;
     }
 
-    /* --- Scroll Snap --- */
+    /* --- Scroll Snap (Galeria e Instagram) --- */
     .scroll-snap-container {
         display: flex;
         overflow-x: auto;
@@ -1124,5 +1385,31 @@ ul {
 
     .whatsapp-float {
         display: flex;
+    }
+
+    /* --- Cardápio Mobile --- */
+    .menu-hero {
+        padding: 120px 0 60px;
+    }
+
+    .menu-section {
+        padding: 48px 0;
+    }
+
+    .menu-table {
+        min-width: 100%;
+    }
+
+    .menu-table th, .menu-table td {
+        padding: 12px 4px;
+        font-size: 0.85rem;
+    }
+
+    .menu-item-name {
+        font-size: 0.95rem;
+    }
+
+    .menu-item-price {
+        font-size: 1rem;
     }
 }
