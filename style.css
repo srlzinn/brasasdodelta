@@ -1,14 +1,22 @@
 /* =========================================
-   VARIÁVEIS E RESET
+   VARIÁVEIS E RESET (NOVA PALETA)
    ========================================= */
    :root {
-    --verde-oliva: #414638;
-    --verde-natural: #73785E;
-    --marrom-madeira: #594332;
-    --areia: #E9E0D0;
-    --creme: #F5F0E6;
-    --ambar: #B88A4F;
-    --grafite: #292922;
+    /* Nova Paleta Brasas do Delta */
+    --carvao: #211D19;
+    --ambar: #C87932;
+    --madeira-avermelhada: #8D482B;
+    --areia: #E9D9BD;
+    --creme: #F7F1E7;
+    --verde-natural: #596348;
+
+    /* Variações auxiliares para UI */
+    --carvao-light: #2E2924;
+    --ambar-hover: #B06A2A;
+    --madeira-hover: #7A3D24;
+    --creme-muted: rgba(247, 241, 231, 0.7);
+    --carvao-muted: rgba(33, 29, 25, 0.7);
+    --areia-muted: rgba(233, 217, 189, 0.5);
     
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
@@ -20,7 +28,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent; /* Remove highlight azul no mobile */
+    -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -31,7 +39,7 @@ html {
 body {
     font-family: var(--font-body);
     background-color: var(--creme);
-    color: var(--grafite);
+    color: var(--carvao);
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -78,7 +86,7 @@ ul {
 .section-title {
     font-family: var(--font-heading);
     font-size: clamp(2rem, 4vw, 3rem);
-    color: var(--verde-oliva);
+    color: var(--carvao);
     line-height: 1.2;
     margin-bottom: 24px;
     font-weight: 400;
@@ -86,7 +94,20 @@ ul {
 
 .section-title em {
     font-style: italic;
-    color: var(--marrom-madeira);
+    color: var(--madeira-avermelhada);
+}
+
+/* Ajuste de título em fundos escuros */
+.ambiente .section-title,
+.hero .section-title,
+.cardapio .section-title {
+    color: var(--creme);
+}
+
+.ambiente .section-title em,
+.hero .section-title em,
+.cardapio .section-title em {
+    color: var(--areia);
 }
 
 .section-header {
@@ -101,44 +122,56 @@ ul {
     display: inline-block;
     padding: 16px 32px;
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.05em;
     border-radius: 4px;
     transition: var(--transition);
     cursor: pointer;
     text-align: center;
-    min-height: 48px; /* Touch target ideal */
+    min-height: 48px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid transparent;
 }
 
 .btn-primary {
-    background-color: var(--verde-oliva);
-    color: var(--creme);
-    border: 1px solid var(--verde-oliva);
+    background-color: var(--ambar);
+    color: var(--carvao);
+    border-color: var(--ambar);
 }
 
 .btn-primary:hover {
-    background-color: var(--marrom-madeira);
-    border-color: var(--marrom-madeira);
+    background-color: var(--ambar-hover);
+    border-color: var(--ambar-hover);
     transform: translateY(-2px);
 }
 
 .btn-secondary {
     background-color: transparent;
     color: var(--creme);
-    border: 1px solid var(--creme);
+    border-color: var(--creme);
 }
 
 .btn-secondary:hover {
     background-color: var(--creme);
-    color: var(--verde-oliva);
+    color: var(--carvao);
     transform: translateY(-2px);
 }
 
+/* Botão secundário em fundo claro */
+.section:not(.ambiente):not(.hero):not(.cardapio) .btn-secondary {
+    color: var(--carvao);
+    border-color: var(--carvao);
+}
+
+.section:not(.ambiente):not(.hero):not(.cardapio) .btn-secondary:hover {
+    background-color: var(--carvao);
+    color: var(--creme);
+}
+
 .btn-disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
 }
@@ -166,13 +199,14 @@ ul {
     z-index: 1000;
     padding: 24px 0;
     transition: var(--transition);
+    background-color: transparent;
 }
 
 .navbar.scrolled {
-    background-color: rgba(245, 240, 230, 0.95);
+    background-color: rgba(33, 29, 25, 0.95);
     backdrop-filter: blur(10px);
     padding: 12px 0;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
 }
 
 .nav-container {
@@ -198,7 +232,7 @@ ul {
 }
 
 .navbar.scrolled .logo-text {
-    color: var(--verde-oliva);
+    color: var(--creme);
 }
 
 .logo-text i {
@@ -223,7 +257,7 @@ ul {
 }
 
 .navbar.scrolled .nav-links a {
-    color: var(--grafite);
+    color: var(--creme);
 }
 
 .nav-links a::after {
@@ -241,24 +275,30 @@ ul {
     width: 100%;
 }
 
+.nav-links a:hover {
+    color: var(--ambar);
+}
+
 .btn-nav {
     padding: 10px 24px;
-    border: 1px solid var(--creme);
+    border: 1px solid var(--ambar);
     border-radius: 4px;
+    color: var(--ambar) !important;
 }
 
 .btn-nav:hover {
-    background-color: var(--creme);
-    color: var(--verde-oliva) !important;
+    background-color: var(--ambar);
+    color: var(--carvao) !important;
 }
 
 .navbar.scrolled .btn-nav {
-    border-color: var(--verde-oliva);
+    border-color: var(--ambar);
+    color: var(--ambar) !important;
 }
 
 .navbar.scrolled .btn-nav:hover {
-    background-color: var(--verde-oliva);
-    color: var(--creme) !important;
+    background-color: var(--ambar);
+    color: var(--carvao) !important;
 }
 
 .menu-toggle {
@@ -280,22 +320,23 @@ ul {
 }
 
 .navbar.scrolled .menu-toggle span {
-    background-color: var(--verde-oliva);
+    background-color: var(--creme);
 }
 
 /* =========================================
-   HERO SECTION
+   HERO SECTION (CORRIGIDO)
    ========================================= */
 .hero {
     position: relative;
     height: 100vh;
-    height: 100svh; /* Melhor para mobile (Safe Viewport Height) */
+    height: 100svh;
     min-height: 600px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     overflow: hidden;
+    /* Removido o background-color sólido para permitir a imagem */
 }
 
 .hero-bg {
@@ -304,7 +345,7 @@ ul {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: -1;
+    z-index: 0; /* Alterado para garantir que fique atrás do conteúdo, mas não desapareça */
 }
 
 .hero-img {
@@ -320,14 +361,17 @@ ul {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(41, 41, 34, 0.4) 0%, rgba(41, 41, 34, 0.85) 100%);
+    background: linear-gradient(to bottom, rgba(33, 29, 25, 0.6) 0%, rgba(33, 29, 25, 0.9) 100%);
+    z-index: 1; /* Overlay acima da imagem */
 }
 
 .hero-content {
+    position: relative;
+    z-index: 2; /* Conteúdo acima do overlay */
     max-width: 800px;
     padding: 0 24px;
     color: var(--creme);
-    margin-top: 40px; /* Compensa navbar */
+    margin-top: 40px;
 }
 
 .hero-headline {
@@ -336,6 +380,7 @@ ul {
     line-height: 1.1;
     margin-bottom: 24px;
     font-weight: 400;
+    color: var(--creme);
 }
 
 .hero-headline em {
@@ -347,7 +392,7 @@ ul {
     font-size: clamp(1rem, 2vw, 1.2rem);
     max-width: 600px;
     margin: 0 auto 40px;
-    color: rgba(245, 240, 230, 0.9);
+    color: var(--creme-muted);
     font-weight: 300;
 }
 
@@ -367,17 +412,17 @@ ul {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    color: var(--creme);
+    color: var(--creme-muted);
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    opacity: 0.7;
+    z-index: 2;
 }
 
 .scroll-indicator .line {
     width: 1px;
     height: 40px;
-    background-color: var(--creme);
+    background-color: var(--ambar);
     animation: scrollLine 2s infinite;
 }
 
@@ -389,8 +434,12 @@ ul {
 }
 
 /* =========================================
-   SEÇÃO ESSÊNCIA
+   SEÇÃO ESSÊNCIA (Fundo Areia)
    ========================================= */
+.essencia {
+    background-color: var(--areia);
+}
+
 .grid-2-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -401,7 +450,8 @@ ul {
 .text-block p {
     margin-bottom: 16px;
     font-size: 1.05rem;
-    color: #4a4a4a;
+    color: var(--carvao);
+    opacity: 0.85;
 }
 
 .image-block img {
@@ -410,13 +460,14 @@ ul {
     object-fit: cover;
     border-radius: 4px;
     aspect-ratio: 4/5;
+    box-shadow: 0 20px 40px rgba(33, 29, 25, 0.15);
 }
 
 /* =========================================
-   SEÇÃO GASTRONOMIA
+   SEÇÃO GASTRONOMIA (Fundo Creme)
    ========================================= */
 .gastronomia {
-    background-color: var(--areia);
+    background-color: var(--creme);
 }
 
 .editorial-grid {
@@ -430,11 +481,13 @@ ul {
     border-radius: 4px;
     overflow: hidden;
     transition: var(--transition);
+    border: 1px solid var(--areia);
 }
 
 .card-editorial:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    box-shadow: 0 20px 40px rgba(33, 29, 25, 0.08);
+    border-color: var(--ambar);
 }
 
 .card-img-wrap {
@@ -456,35 +509,48 @@ ul {
 .card-editorial h3 {
     font-family: var(--font-heading);
     font-size: 1.5rem;
-    color: var(--verde-oliva);
+    color: var(--madeira-avermelhada);
     padding: 24px 24px 8px;
 }
 
 .card-editorial p {
     padding: 0 24px 32px;
     font-size: 0.95rem;
-    color: #666;
+    color: var(--carvao);
+    opacity: 0.75;
 }
 
 /* =========================================
-   SEÇÃO CARDÁPIO DIGITAL
+   SEÇÃO CARDÁPIO DIGITAL (Fundo Carvão)
    ========================================= */
+.cardapio {
+    background-color: var(--carvao);
+}
+
+.cardapio .section-title {
+    color: var(--creme);
+}
+
+.cardapio .section-title em {
+    color: var(--areia);
+}
+
+.cardapio-content p {
+    margin-bottom: 32px;
+    color: var(--creme-muted);
+}
+
+.cardapio-note {
+    font-size: 0.85rem;
+    color: var(--creme-muted);
+    margin-top: 16px !important;
+}
+
 .cardapio-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 64px;
     align-items: center;
-}
-
-.cardapio-content p {
-    margin-bottom: 32px;
-    color: #4a4a4a;
-}
-
-.cardapio-note {
-    font-size: 0.85rem;
-    color: #888;
-    margin-top: 16px !important;
 }
 
 .cardapio-visual {
@@ -497,15 +563,15 @@ ul {
     height: 600px;
     background: var(--creme);
     border-radius: 32px;
-    border: 8px solid var(--grafite);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    border: 8px solid var(--ambar);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
     overflow: hidden;
     position: relative;
 }
 
 .mockup-header {
     height: 80px;
-    background-color: var(--verde-oliva);
+    background-color: var(--carvao-light);
 }
 
 .mockup-body {
@@ -546,18 +612,22 @@ ul {
     height: 12px;
     background-color: var(--ambar);
     border-radius: 4px;
-    opacity: 0.5;
+    opacity: 0.7;
 }
 
 /* =========================================
-   SEÇÃO AMBIENTE (GALERIA)
+   SEÇÃO AMBIENTE (Fundo Verde Natural)
    ========================================= */
 .ambiente {
-    background-color: var(--verde-oliva);
+    background-color: var(--verde-natural);
 }
 
 .ambiente .section-title {
     color: var(--creme);
+}
+
+.ambiente .section-title em {
+    color: var(--areia);
 }
 
 .ambiente .section-tag {
@@ -597,8 +667,12 @@ ul {
 }
 
 /* =========================================
-   SEÇÃO INSTAGRAM
+   SEÇÃO INSTAGRAM (Fundo Creme)
    ========================================= */
+.instagram {
+    background-color: var(--creme);
+}
+
 .instagram-handle a {
     font-family: var(--font-heading);
     font-size: 1.5rem;
@@ -606,6 +680,11 @@ ul {
     font-style: italic;
     display: inline-block;
     margin-top: 8px;
+    transition: var(--transition);
+}
+
+.instagram-handle a:hover {
+    color: var(--madeira-avermelhada);
 }
 
 .instagram-grid {
@@ -635,7 +714,7 @@ ul {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(65, 70, 56, 0.7);
+    background-color: rgba(33, 29, 25, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -657,25 +736,26 @@ ul {
 }
 
 .instagram-cta .btn-secondary {
-    border-color: var(--verde-oliva);
-    color: var(--verde-oliva);
+    border-color: var(--carvao);
+    color: var(--carvao);
 }
 
 .instagram-cta .btn-secondary:hover {
-    background-color: var(--verde-oliva);
+    background-color: var(--carvao);
     color: var(--creme);
 }
 
 /* =========================================
-   SEÇÃO CONTATO
+   SEÇÃO CONTATO (Fundo Areia)
    ========================================= */
 .contato {
-    background-color: var(--creme);
+    background-color: var(--areia);
 }
 
 .contato-description {
-    color: #4a4a4a;
+    color: var(--carvao);
     margin-bottom: 24px;
+    opacity: 0.85;
 }
 
 .info-item {
@@ -685,17 +765,19 @@ ul {
 .info-item h4 {
     font-family: var(--font-heading);
     font-size: 1.1rem;
-    color: var(--marrom-madeira);
+    color: var(--madeira-avermelhada);
     margin-bottom: 4px;
 }
 
 .info-item p, .info-item a {
-    color: #4a4a4a;
+    color: var(--carvao);
     font-size: 1rem;
+    opacity: 0.85;
 }
 
 .info-item a:hover {
     color: var(--ambar);
+    opacity: 1;
 }
 
 .contato-actions {
@@ -705,20 +787,31 @@ ul {
     margin-top: 32px;
 }
 
+.contato-actions .btn-secondary {
+    border-color: var(--carvao);
+    color: var(--carvao);
+}
+
+.contato-actions .btn-secondary:hover {
+    background-color: var(--carvao);
+    color: var(--creme);
+}
+
 .map-block {
     height: 100%;
     min-height: 400px;
     border-radius: 4px;
     overflow: hidden;
-    background-color: var(--areia);
+    background-color: var(--areia-muted);
+    box-shadow: 0 10px 30px rgba(33, 29, 25, 0.1);
 }
 
 /* =========================================
    FOOTER
    ========================================= */
 .footer {
-    background-color: var(--grafite);
-    color: var(--areia);
+    background-color: var(--carvao);
+    color: var(--creme);
     padding: 80px 0 40px;
 }
 
@@ -731,7 +824,7 @@ ul {
 
 .footer-brand p {
     margin-top: 16px;
-    color: #a0a0a0;
+    color: var(--creme-muted);
     font-size: 0.9rem;
 }
 
@@ -751,7 +844,7 @@ ul {
 }
 
 .footer-links a, .footer-social a {
-    color: #a0a0a0;
+    color: var(--creme-muted);
     font-size: 0.9rem;
     transition: var(--transition);
 }
@@ -766,16 +859,20 @@ ul {
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(247, 241, 231, 0.1);
     padding-top: 32px;
     display: flex;
     justify-content: space-between;
     font-size: 0.8rem;
-    color: #666;
+    color: var(--creme-muted);
 }
 
 .developer-credit a {
     color: var(--ambar);
+}
+
+.developer-credit a:hover {
+    color: var(--areia);
 }
 
 /* =========================================
@@ -790,10 +887,10 @@ ul {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    display: none; /* Escondido no desktop */
+    display: none;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     z-index: 999;
     transition: transform 0.3s ease;
 }
@@ -825,7 +922,6 @@ ul {
    ========================================= */
 @media (max-width: 768px) {
     
-    /* --- Utilitários Mobile --- */
     .section {
         padding: 64px 0; 
     }
@@ -855,7 +951,7 @@ ul {
         right: -100%;
         width: 100%;
         height: 100vh;
-        background-color: var(--creme);
+        background-color: var(--carvao);
         flex-direction: column;
         justify-content: center;
         transition: var(--transition);
@@ -869,7 +965,7 @@ ul {
     }
     
     .nav-links a {
-        color: var(--grafite);
+        color: var(--creme);
         font-size: 1.3rem;
         display: block;
         text-align: center;
@@ -881,8 +977,13 @@ ul {
         display: none;
     }
 
+    .nav-links a:hover {
+        color: var(--ambar);
+    }
+
     .btn-nav {
-        border-color: var(--verde-oliva);
+        border-color: var(--ambar);
+        color: var(--ambar) !important;
         display: inline-block;
         width: auto;
         margin-top: 16px;
@@ -890,11 +991,11 @@ ul {
     
     .menu-toggle {
         display: flex;
-        z-index: 1000; /* Fica acima do menu */
+        z-index: 1000;
     }
     
     .menu-toggle.active span {
-        background-color: var(--grafite);
+        background-color: var(--creme);
     }
 
     .menu-toggle.active span:nth-child(1) {
@@ -905,10 +1006,6 @@ ul {
     }
     .menu-toggle.active span:nth-child(3) {
         transform: translateY(-8px) rotate(-45deg);
-    }
-
-    .navbar.scrolled .menu-toggle span {
-        background-color: var(--grafite);
     }
     
     /* --- Hero Mobile --- */
@@ -951,31 +1048,30 @@ ul {
         height: 520px;
     }
 
-    /* --- Scroll Snap (Galeria e Instagram) --- */
+    /* --- Scroll Snap --- */
     .scroll-snap-container {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         gap: 12px;
         padding-bottom: 16px;
-        -webkit-overflow-scrolling: touch; /* Scroll suave no iOS */
-        margin-left: -20px; /* Sangra para as bordas */
+        -webkit-overflow-scrolling: touch;
+        margin-left: -20px;
         margin-right: -20px;
         padding-left: 20px;
         padding-right: 20px;
     }
 
     .scroll-snap-container::-webkit-scrollbar {
-        display: none; /* Esconde barra de scroll */
+        display: none;
     }
 
     .scroll-snap-item {
-        flex: 0 0 85%; /* Ocupa 85% da tela */
+        flex: 0 0 85%;
         scroll-snap-align: center;
         height: 250px;
     }
 
-    /* Ajustes específicos da Galeria no Mobile */
     .gallery-grid {
         display: flex;
         grid-template-columns: none;
@@ -989,7 +1085,6 @@ ul {
         height: 300px;
     }
 
-    /* Ajustes específicos do Instagram no Mobile */
     .instagram-grid {
         display: flex;
         grid-template-columns: none;
@@ -1027,7 +1122,6 @@ ul {
         text-align: center;
     }
 
-    /* --- WhatsApp Flutuante --- */
     .whatsapp-float {
         display: flex;
     }
