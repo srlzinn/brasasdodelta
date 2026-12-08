@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <!-- CSS Principal (caminho relativo correto) -->
+    <!-- CSS Principal -->
     <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-cardapio">
@@ -55,7 +55,6 @@
     <!-- NAVEGAÇÃO DE CATEGORIAS (STICKY) -->
     <nav class="menu-nav" id="menu-nav" aria-label="Navegação do cardápio">
         <ul>
-            <li><a href="#avisos">Avisos</a></li>
             <li><a href="#entradas">Entradas</a></li>
             <li><a href="#porcoes">Porções</a></li>
             <li><a href="#refeicoes">Refeições</a></li>
@@ -64,13 +63,12 @@
             <li><a href="#hamburgueres">Hambúrgueres</a></li>
             <li><a href="#bebidas">Bebidas</a></li>
             <li><a href="#sucos">Sucos</a></li>
+            <li><a href="#avisos">Avisos</a></li>
         </ul>
     </nav>
 
     <!-- CONTEÚDO DO CARDÁPIO -->
     <main class="container" id="main-content">
-
-
 
         <!-- ENTRADAS -->
         <section class="menu-section reveal" id="entradas" aria-labelledby="title-entradas">
@@ -92,7 +90,7 @@
         <section class="menu-section reveal" id="refeicoes" aria-labelledby="title-refeicoes">
             <div class="menu-section-header">
                 <h2 id="title-refeicoes">Refeições</h2>
-                <p>Acompanha: Maria Isabel, Macaxeira Cozida, Vinagrete e Farofa. <br><em>*Acompanhamentos variam conforme o prato.</em></p>
+                <p>Porções de 500g e 750g. Acompanha: Maria Isabel, Macaxeira Cozida, Vinagrete e Farofa. <br><em>*Acompanhamentos variam conforme o prato.</em></p>
             </div>
             <div class="menu-table-wrapper">
                 <table class="menu-table" aria-describedby="title-refeicoes">
@@ -112,7 +110,7 @@
         <section class="menu-section reveal" id="executivos" aria-labelledby="title-executivos">
             <div class="menu-section-header">
                 <h2 id="title-executivos">Executivos</h2>
-                <p>Inclui acompanhamentos: 200g carne e podem ser mistas (Mª Isabel, Baião de Dois ou Arroz Branco, Feijão Tropeiro e Farofa).</p>
+                <p>Inclui acompanhamentos: 200g carne (podem ser mistas), Mª Isabel, Baião de Dois ou Arroz Branco, Feijão Tropeiro e Farofa.</p>
             </div>
             <div class="menu-list" id="list-executivos"></div>
         </section>
@@ -121,7 +119,7 @@
         <section class="menu-section reveal" id="espetos" aria-labelledby="title-espetos">
             <div class="menu-section-header">
                 <h2 id="title-espetos">Espetos Gourmet</h2>
-                <p>150g. Acompanhamento: Farofa.</p>
+                <p>Porção de 150g. Acompanhamento: Farofa.</p>
             </div>
             <div class="menu-list" id="list-espetos"></div>
         </section>
@@ -135,9 +133,9 @@
             
             <!-- ADICIONAIS (Subseção) -->
             <div class="menu-section-header" style="margin-top: 48px;">
-                <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--madeira-avermelhada);">Adicionais</h3>
+                <h3 id="title-adicionais" style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--madeira-avermelhada);">Adicionais</h3>
             </div>
-            <div class="menu-list" id="list-adicionais"></div>
+            <div class="menu-list" id="list-adicionais" aria-labelledby="title-adicionais"></div>
         </section>
 
         <!-- BEBIDAS -->
@@ -152,7 +150,7 @@
         <section class="menu-section reveal" id="sucos" aria-labelledby="title-sucos">
             <div class="menu-section-header">
                 <h2 id="title-sucos">Sucos</h2>
-                <p>300ml.</p>
+                <p>Copo de 300ml.</p>
             </div>
             <div class="menu-table-wrapper">
                 <table class="menu-table" aria-describedby="title-sucos">
@@ -167,15 +165,16 @@
                 </table>
             </div>
         </section>
-                    <!-- AVISOS IMPORTANTES -->
-                    <section class="menu-avisos reveal" id="avisos">
-                        <h2 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--madeira-avermelhada); margin-bottom: 16px; text-align: center;">Avisos Importantes</h2>
-                        <ul>
-                            <li>Não aceitamos som de carro.</li>
-                            <li>Não nos responsabilizamos por objetos pessoais.</li>
-                            <li>A famosa gorjeta dos 10%: A lei federal 12.419/17 permite a cobrança de 10% de gratificação para os garçons nas despesas realizadas em bares, restaurantes e similares.</li>
-                        </ul>
-                    </section>
+
+        <!-- AVISOS IMPORTANTES -->
+        <section class="menu-avisos reveal" id="avisos" aria-labelledby="title-avisos">
+            <h2 id="title-avisos" style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--madeira-avermelhada); margin-bottom: 16px; text-align: center;">Avisos Importantes</h2>
+            <ul>
+                <li>Não aceitamos som de carro.</li>
+                <li>Não nos responsabilizamos por objetos pessoais.</li>
+                <li><strong>A famosa gorjeta dos 10%:</strong> A lei federal 12.419/17 permite a cobrança de 10% de gratificação para os garçons nas despesas realizadas em bares, restaurantes e similares.</li>
+            </ul>
+        </section>
 
     </main>
 
@@ -209,13 +208,12 @@
         </div>
     </footer>
 
-
     <!-- Botão Flutuante WhatsApp (Mobile) -->
     <a href="https://wa.me/5586995019149" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
         <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M16 2a14 14 0 0 0-12.2 21l-1.8 6.6 6.8-1.8A14 14 0 1 0 16 2zm7.4 19.2c-.3.9-1.7 1.7-2.4 1.7-.6.1-1.4.1-2.2-.1-.5-.1-1.2-.3-2.1-.7-3.6-1.5-6-5.2-6.2-5.4-.2-.3-1.5-2-1.5-3.8s1-2.7 1.3-3c.3-.4.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.4 1.1 2.6.1.2.2.4 0 .7-.2.3-.3.4-.5.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.6 1.6 3 1.8.4.2.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.4-.3.7-.2.3.1 1.9.9 2.2 1.1.3.2.5.3.6.4.1.2.1 1-.2 1.9z"/></svg>
     </a>
 
-    <!-- Scripts (caminhos relativos corretos) -->
+    <!-- Scripts -->
     <script src="../script.js"></script>
     <script src="cardapio.js"></script>
 </body>
