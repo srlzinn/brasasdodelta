@@ -102,4 +102,64 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+
+/* ==========================================
+   BRASAS DO DELTA — PRELOADER CONTROLLER
+========================================== */
+
+(() => {
+    const preloader = document.getElementById('preloader');
+
+    if (!preloader) return;
+
+    const MIN_LOADING_TIME = 2300;
+    const MAX_LOADING_TIME = 12000;
+
+    const startTime = Date.now();
+    const previousOverflow = document.body.style.overflow;
+
+    let finished = false;
+
+    // Bloqueia o scroll durante o carregamento
+    document.body.style.overflow = 'hidden';
+
+    function hidePreloader() {
+        if (finished) return;
+
+        finished = true;
+
+        const elapsed = Date.now() - startTime;
+        const remainingTime = Math.max(
+            0,
+            MIN_LOADING_TIME - elapsed
+        );
+
+        setTimeout(() => {
+            preloader.classList.add('hidden');
+
+            document.body.style.overflow = previousOverflow;
+
+            // Remove da tela após a transição
+            setTimeout(() => {
+                preloader.remove();
+            }, 950);
+
+        }, remainingTime);
+    }
+
+    // Quando todos os recursos da página carregarem
+    if (document.readyState === 'complete') {
+        hidePreloader();
+    } else {
+        window.addEventListener('load', hidePreloader, {
+            once: true
+        });
+    }
+
+    // Segurança: evita que o preloader fique preso
+    setTimeout(hidePreloader, MAX_LOADING_TIME);
+
+})();
+
 });
